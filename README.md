@@ -6,7 +6,7 @@ The design uses a seven-state finite-state machine (FSM) to sequence drink prepa
 
 ## Circuit schematic
 
-![Gate-level coffee maker FSM circuit](images/circuit-schematic.webp)
+![Gate-level coffee maker FSM circuit](images/coffee-maker-circuit-final.webp)
 
 *Gate-level implementation in Digital, showing the next-state logic, three D flip-flops, state feedback, indicator LEDs, and seven-segment state display.*
 
@@ -96,7 +96,7 @@ Finite-state machine design, synchronous sequential logic, Boolean algebra, Karn
 ## Repository contents
 
 - `coffee_maker_design_1.dig` — editable gate-level circuit for the coffee maker controller.
-- `images/circuit-schematic.webp` — gate-level schematic screenshot.
+- `images/coffee-maker-circuit-final.webp` — gate-level schematic screenshot.
 - `README.md` — architecture, operation, and verification instructions.
 
 This project is a digital simulation, not a physical appliance controller. Course handouts and personal information from the original report are not included.
