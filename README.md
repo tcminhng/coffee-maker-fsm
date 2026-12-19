@@ -4,6 +4,12 @@ A synchronous digital logic controller for an automated coffee maker, developed 
 
 The design uses a seven-state finite-state machine (FSM) to sequence drink preparation and cleanup. It is implemented as a gate-level circuit in [Digital](https://github.com/hneemann/Digital).
 
+## Circuit schematic
+
+![Gate-level coffee maker FSM circuit](images/circuit-schematic.webp)
+
+*Gate-level implementation in Digital, showing the next-state logic, three D flip-flops, state feedback, indicator LEDs, and seven-segment state display.*
+
 ## Features
 
 - Three drink selections: plain coffee, milk coffee, and flavored foamy coffee.
@@ -24,6 +30,22 @@ flowchart LR
     FF --> OUT["Output logic"]
     OUT --> LED["Idle and busy LEDs"]
     OUT --> DISP["State display"]
+```
+
+### State flow
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> HEAT: Drink selected
+    HEAT --> SHOT
+    SHOT --> CLEAN: Plain coffee
+    SHOT --> ADD_MILK: Milk or flavored coffee
+    ADD_MILK --> CLEAN: Milk coffee
+    ADD_MILK --> ADD_SYRUP: Flavored coffee
+    ADD_SYRUP --> FROTH
+    FROTH --> CLEAN
+    CLEAN --> IDLE: Selector 00
 ```
 
 ### State definitions
@@ -74,6 +96,7 @@ Finite-state machine design, synchronous sequential logic, Boolean algebra, Karn
 ## Repository contents
 
 - `coffee_maker_design_1.dig` — editable gate-level circuit for the coffee maker controller.
+- `images/circuit-schematic.webp` — gate-level schematic screenshot.
 - `README.md` — architecture, operation, and verification instructions.
 
 This project is a digital simulation, not a physical appliance controller. Course handouts and personal information from the original report are not included.
